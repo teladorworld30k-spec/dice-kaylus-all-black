@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050505"><title>DICE KAYLUS • ALL BLACK</title>
+<style>
+:root{color-scheme:dark;--bg:#050505;--panel:#101010;--line:#303030;--white:#f5f5f5;--muted:#999;--gold:#eee}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#242424,#090909 48%,#020202);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{text-align:center;padding:24px 12px 12px}.logo{font-size:clamp(36px,9vw,62px);font-weight:1000;letter-spacing:.06em;color:#fff;text-shadow:0 0 25px #fff2}.subtitle{margin:3px 0;color:#aaa;font-weight:800;letter-spacing:.18em}
+main{width:min(760px,94%);margin:12px auto 28px}.panel{background:linear-gradient(145deg,#151515,#090909);border:2px solid #e7e7e7;border-radius:24px;padding:clamp(16px,4vw,26px);box-shadow:0 16px 45px #000b;margin:14px 0}.hidden{display:none!important}
+h1,h2{text-align:center;margin:2px 0 18px;font-weight:1000}h1{font-size:clamp(23px,5vw,34px)}h2{font-size:22px}.muted{text-align:center;color:var(--muted);font-size:13px;line-height:1.5}
+button,input{font:inherit}button{border:1px solid #555;border-radius:12px;padding:12px 16px;background:#252525;color:#fff;font-weight:900;cursor:pointer}button:hover{background:#383838}button.primary{width:100%;margin-top:18px;background:#f1f1f1;color:#080808;border:2px solid #fff;box-shadow:0 5px 0 #888;font-size:clamp(20px,5vw,28px);padding:14px}button.secondary{background:#333}button.ghost{background:transparent;border-color:#555;color:#ccc}
+input{border:1px solid #555;border-radius:12px;padding:13px;background:#080808;color:#fff;min-width:0}.key-entry{display:flex;gap:9px;max-width:520px;margin:auto}.key-entry input{flex:1;width:100%;font-weight:800;text-transform:uppercase;letter-spacing:.08em}.key-entry button{white-space:nowrap}
+#gateMsg{min-height:22px;margin:14px 0 0}.error{color:#ff8888}.success{color:#9be5a9}.admin-toggle{display:block;margin:18px auto 0;font-size:12px}
+.dice{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(5px,1.5vw,12px);width:100%;max-width:590px;margin:22px auto 18px}.die{aspect-ratio:1;min-width:0;border:4px solid #f4f4f4;border-radius:12px;background:#191919;box-shadow:0 5px 12px #000b;display:grid;place-items:center;transition:transform .15s}.dot{width:23%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 1px 7px #0008}.die.rolling{animation:shake .1s infinite alternate}@keyframes shake{to{transform:rotate(5deg) scale(1.03)}}
+.result{text-align:center;font-size:17px;font-weight:900;min-height:27px;line-height:1.5}.idline{text-align:center;color:#888;font:12px ui-monospace,monospace;letter-spacing:.08em;margin:9px 0 6px;overflow-wrap:anywhere}.copy-status{text-align:center;color:#aaa;font-size:12px;min-height:20px;margin:4px 0 12px}.timer{text-align:center;color:#bbb;font:800 13px ui-monospace,monospace;margin:18px 0 0}.timer strong{color:#fff;font-size:18px}.game-actions{display:flex;gap:10px;margin-top:14px}.game-actions button{flex:1}
+.quick-settings{margin:14px auto 0;max-width:520px;border-top:1px solid #393939;padding-top:9px}
+.quick-settings summary{cursor:pointer;text-align:left;color:#aaa;font-size:11px;font-weight:900;letter-spacing:.06em;list-style:none;padding:5px 2px}
+.quick-settings summary::-webkit-details-marker{display:none}
+.quick-settings summary:after{content:"＋";margin-left:8px;color:#fff}
+.quick-settings[open] summary:after{content:"−"}
+.quick-settings p{font-size:11px;margin:9px 0}
+.quick-color-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.quick-color{display:inline-flex;align-items:center;gap:4px;padding:5px 7px;border:1px solid #444;border-radius:16px;background:#171717;color:#ddd;font-size:10px}
+.quick-color input{width:12px;height:12px;margin:0;accent-color:#fff}
+.quick-color .swatch{width:8px;height:8px;margin:0}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}.keyline{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;background:#1a1a1a;border:1px solid #383838;border-radius:10px;margin:9px 0;flex-wrap:wrap}.keyline code{flex:1;overflow-wrap:anywhere;font-weight:900}.keyline button{font-size:11px;padding:8px}.notice{font-size:12px;line-height:1.5;color:#aaa;background:#191919;border:1px solid #444;border-radius:10px;padding:12px;margin-top:16px}.color-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.color-option{display:flex;align-items:center;gap:8px;padding:10px;background:#222;border-radius:10px}.color-option input{accent-color:#fff;width:18px;height:18px}.swatch{width:15px;height:15px;border-radius:50}footer{text-align:center;color:#666;font-size:11px;letter-spacing:.15em;padding:10px 12px 28px}
+@media(max-width:600px){.key-entry{flex-direction:column}.key-entry button{width:100%}.dice{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:18px auto 15px}.die{border-width:3px;border-radius:10px}.panel{padding:15px 13px;border-radius:19px}h1{margin-bottom:12px}.result{font-size:clamp(12px,3.6vw,17px);white-space:normal}.game-actions{flex-direction:column}}
+</style></head>
+<body>
+<header><div class="logo">DICE KAYLUS</div><p class="subtitle">ROLAR DADOS COLORIDOS</p></header>
+<main>
+<section id="gate" class="panel">
+<h1>🔐 ENTRAR NO JOGO</h1><p class="muted">Digite sua KEY para liberar 60 minutos de acesso.</p>
+<form id="accessForm" class="key-entry"><input id="userKey" placeholder="COLE OU DIGITE SUA KEY" autocomplete="off" spellcheck="false" required><button class="primary" style="width:auto;margin:0;font-size:17px">ENTRAR</button></form>
+<p id="gateMsg" class="muted" role="status">Aguardando sua KEY…</p>
+<p class="muted">Ainda não tem KEY? <a id="buyLink" href="#" style="color:#fff">Solicite uma aqui</a>.</p>
+<button id="adminToggle" class="ghost admin-toggle" type="button">⚙ ACESSO DO ADMINISTRADOR</button>
+<form id="adminLogin" class="hidden" style="max-width:420px;margin:14px auto 0"><input id="adminPassword" type="password" placeholder="Senha do administrador" style="width:100%;margin-bottom:9px" required><button class="secondary" style="width:100%">ABRIR PAINEL</button><p id="adminMsg" class="muted"></p></form>
+</section>
+<section id="game" class="panel hidden">
+<h1>🎲 ROLE OS 4 DADOS</h1>
+<div id="dice" class="dice" aria-label="Quatro dados coloridos"><div class="die">?</div><div class="die">?</div><div class="die">?</div><div class="die">?</div></div>
+<div id="result" class="result">Pronto para jogar!</div>
+<div id="diceId" class="idline">ID: DK-——————</div>
+<div id="copyStatus" class="copy-status">O resultado será copiado automaticamente ao rolar.</div>
+<button id="rollButton" class="primary" type="button">ROLAR NOVAMENTE!</button>
+<p class="muted" style="margin:12px 0 0">🎲 4 dados • 6 cores</p>
+<div class="timer">TEMPO RESTANTE: <strong id="countdown">60:00</strong></div>
+<div class="game-actions" style="justify-content:flex-start"><button id="logoutGame" class="secondary" style="flex:0 0 auto;min-width:105px">SAIR</button></div>
+<details class="quick-settings">
+<summary>⚙ CONFIGURAÇÃO DE CORES</summary>
+<p class="muted">Selecione as cores que NÃO devem aparecer.</p>
+<div id="quickColorChecks" class="quick-color-grid"></div>
+</details>
+</section>
+<section id="admin" class="panel hidden">
+<h1>⚙️ PAINEL DO ADMINISTRADOR</h1>
+<div class="tabs"><button data-tab="keysTab">GERENCIAR KEYS</button><button class="ghost" data-tab="colorsTab">CONFIGURAR CORES</button><button class="ghost" id="backGame">ABRIR JOGO</button></div>
+<div id="keysTab"><h2>Gerar acesso</h2><div class="row"><button id="generateKey" class="primary" style="width:auto">＋ GERAR NOVA KEY</button></div><div id="keyList"></div></div>
+<div id="colorsTab" class="hidden"><h2>Cores que não podem sair</h2><p class="muted">Marque as cores que deseja bloquear nos quatro dados.</p><div id="colorChecks" class="color-grid"></div><div class="row" style="margin-top:14px"><button id="saveColors">SALVAR CONFIGURAÇÃO</button></div><p id="colorMsg" class="muted"></p><h2 style="margin-top:22px">Link para comprar KEY</h2><input id="buyUrl" placeholder="https://wa.me/55..." style="width:100%"><div class="row" style="margin-top:10px"><button id="saveBuyUrl">SALVAR LINK</button></div></div>
+<div class="notice"><b>Importante:</b> esta versão é local. As KEYS e configurações ficam neste navegador. Para impedir de forma segura o uso em outro aparelho, é necessário um servidor com banco de dados.</div>
+<div class="game-actions"><button id="logoutAdmin" class="ghost">SAIR DO PAINEL</button></div>
+</section></main><footer>DICE KAYLUS • ALL BLACK</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),DURATION=3600000;
+const COLORS=[{name:"Azul",hex:"#1688df"},{name:"Laranja",hex:"#f28c00"},{name:"Roxo",hex:"#883fba"},{name:"Amarelo",hex:"#facc15"},{name:"Vermelho",hex:"#e53935"},{name:"Verde",hex:"#16a34a"}];
+const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
+let keys=read("dk_keys_demo",[]),blocked=read("dk_blocked",[]),activeKey="",expiry=0;
+const ADMIN_PASSWORD="Thiago2020";
+function saveKeys(){localStorage.setItem("dk_keys_demo",JSON.stringify(keys))}
+function show(id){["gate","game","admin"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function gateMsg(t,c=""){const e=$("gateMsg");e.textContent=t;e.className="muted "+c}
+function enter(e){e.preventDefault();const v=$("userKey").value.trim().toUpperCase(),k=keys.find(x=>x.value===v);if(!k||k.disabled){gateMsg("KEY inválida ou desativada.","error");return}const now=Date.now();if(k.expiresAt&&now>=k.expiresAt){gateMsg("KEY expirada. Solicite uma nova.","error");return}if(!k.activatedAt){k.activatedAt=now;k.expiresAt=now+DURATION;saveKeys()}activeKey=v;expiry=k.expiresAt;show("game");tick()}
+function tick(){if(!activeKey)return;let left=expiry-Date.now();if(left<=0){activeKey="";expiry=0;show("gate");$("userKey").value="";gateMsg("Seu tempo acabou! A KEY expirou.","error");return}let m=Math.floor(left/60000),s=Math.floor(left%60000/1000);$("countdown").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+function logout(){activeKey="";expiry=0;show("gate");$("userKey").value="";gateMsg("Aguardando sua KEY…")}
+function makeId(){return "DK-"+Array.from(crypto.getRandomValues(new Uint8Array(5))).map(x=>x.toString(16).padStart(2,"0")).join("").toUpperCase()}
+async function autoCopy(text){try{await navigator.clipboard.writeText(text);$("copyStatus").textContent="✓ Resultado e ID copiados automaticamente!"}catch{$("copyStatus").textContent="Não foi possível copiar automaticamente neste navegador. Toque e segure no resultado para copiar."}}
+function roll(){if(!activeKey||Date.now()>=expiry){tick();return}const pool=COLORS.filter(c=>!blocked.includes(c.name));if(!pool.length){$("result").textContent="Todas as cores estão bloqueadas. Libere ao menos uma no painel admin.";return}
+const els=[...document.querySelectorAll(".die")];els.forEach(d=>d.classList.add("rolling"));
+setTimeout(()=>{const picks=els.map(()=>pool[crypto.getRandomValues(new Uint32Array(1))[0]%pool.length]);els.forEach((d,i)=>{d.classList.remove("rolling");d.innerHTML='<span class="dot"></span>';d.style.background=picks[i].hex;d.setAttribute("aria-label",picks[i].name)});const names=picks.map(x=>x.name).join(" • "),id=makeId(),payload="DICE KAYLUS | "+names+" | "+id;$("result").textContent=names;$("diceId").textContent="ID: "+id;autoCopy(payload)},380)}
+function generate(){const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",part=()=>Array.from(crypto.getRandomValues(new Uint8Array(5))).map(x=>chars[x%chars.length]).join("");keys.push({value:"DK-"+part()+"-"+part(),disabled:false,activatedAt:null,expiresAt:null});saveKeys();renderKeys()}
+function renderKeys(){const box=$("keyList");box.replaceChildren();if(!keys.length){box.textContent="Nenhuma KEY criada ainda.";return}keys.forEach((k,i)=>{const line=document.createElement("div");line.className="keyline";const code=document.createElement("code");const status=k.disabled?"DESATIVADA":k.expiresAt?(Date.now()>=k.expiresAt?"EXPIRADA":"EM USO"):"AGUARDANDO 1º USO";code.textContent=k.value+" • "+status;const cp=document.createElement("button");cp.textContent="COPIAR";cp.onclick=async()=>{try{await navigator.clipboard.writeText(k.value);cp.textContent="COPIADA ✓"}catch{cp.textContent="COPIE MANUALMENTE"}};const toggle=document.createElement("button");toggle.textContent=k.disabled?"ATIVAR":"DESATIVAR";toggle.onclick=()=>{k.disabled=!k.disabled;saveKeys();renderKeys()};const del=document.createElement("button");del.textContent="EXCLUIR";del.onclick=()=>{if(confirm("Excluir esta KEY?")){keys.splice(i,1);saveKeys();renderKeys()}};line.append(code,cp,toggle,del);box.append(line)})}
+function renderColors(){const box=$("colorChecks");box.replaceChildren();COLORS.forEach(c=>{const l=document.createElement("label");l.className="color-option";const i=document.createElement("input");i.type="checkbox";i.value=c.name;i.checked=blocked.includes(c.name);const sw=document.createElement("span");sw.className="swatch";sw.style.background=c.hex;l.append(i,sw,document.createTextNode(c.name));box.append(l)})}
+function renderQuickColors(){const box=$("quickColorChecks");box.replaceChildren();COLORS.forEach(c=>{const l=document.createElement("label");l.className="quick-color";const i=document.createElement("input");i.type="checkbox";i.value=c.name;i.checked=blocked.includes(c.name);i.setAttribute("aria-label","Bloquear "+c.name);i.onchange=()=>{blocked=i.checked?[...new Set([...blocked,c.name])]:blocked.filter(x=>x!==c.name);localStorage.setItem("dk_blocked",JSON.stringify(blocked));renderColors()};const sw=document.createElement("span");sw.className="swatch";sw.style.background=c.hex;l.append(i,sw,document.createTextNode(c.name));box.append(l)})}
+$("accessForm").onsubmit=enter;$("adminToggle").onclick=()=>$("adminLogin").classList.toggle("hidden");
+$("adminLogin").onsubmit=e=>{e.preventDefault();if($("adminPassword").value!==ADMIN_PASSWORD){$("adminMsg").textContent="Senha incorreta."; $("adminMsg").className="muted error";return}$("adminPassword").value="";show("admin");renderKeys();renderColors()};
+$("generateKey").onclick=generate;$("rollButton").onclick=roll;$("logoutGame").onclick=logout;$("logoutAdmin").onclick=logout;$("backGame").onclick=()=>show("game");
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{["keysTab","colorsTab"].forEach(x=>$(x).classList.toggle("hidden",x!==b.dataset.tab));document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("ghost",x!==b))});
+$("saveColors").onclick=()=>{blocked=[...document.querySelectorAll("#colorChecks input:checked")].map(x=>x.value);localStorage.setItem("dk_blocked",JSON.stringify(blocked));renderQuickColors();$("colorMsg").textContent=blocked.length?"Cores bloqueadas: "+blocked.join(", "):"Todas as seis cores estão liberadas."};
+const buy=read("dk_buy_url","");$("buyUrl").value=buy;$("buyLink").href=buy||"#";$("buyLink").onclick=e=>{if(!buy){e.preventDefault();gateMsg("Link de compra ainda não configurado.","error")}};
+$("saveBuyUrl").onclick=()=>{const v=$("buyUrl").value.trim();localStorage.setItem("dk_buy_url",JSON.stringify(v));$("buyLink").href=v||"#";alert("Link salvo!")};
+renderQuickColors();setInterval(tick,1000);
+</script></body></html>
